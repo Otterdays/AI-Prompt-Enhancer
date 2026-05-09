@@ -9,7 +9,7 @@ import urllib.parse
 import urllib.request
 from typing import Any
 
-from intelliprompt.prompts import DEFAULT_GEMINI_MODEL, SYSTEM_INSTRUCTION
+from intelliprompt.prompts import DEFAULT_GEMINI_MODEL, ENHANCEMENT_MODES, SYSTEM_INSTRUCTION
 
 logger = logging.getLogger(__name__)
 
@@ -132,7 +132,7 @@ def _call_generate_content(api_key: str, payload: dict[str, Any]) -> str:
     return _extract_text_from_response(data)
 
 
-def enhance_prompt(api_key: str, user_prompt: str) -> str:
+def enhance_prompt(api_key: str, user_prompt: str, mode: str = "Balanced") -> str:
     """Call Gemini generateContent and return improved prompt text."""
     key = api_key.strip()
     if not key:
@@ -142,8 +142,11 @@ def enhance_prompt(api_key: str, user_prompt: str) -> str:
     if not cleaned_user:
         raise GeminiError("Enter a prompt to enhance.")
 
+    suffix = ENHANCEMENT_MODES.get(mode, "")
+    instruction = SYSTEM_INSTRUCTION + suffix
+
     payload = {
-        "systemInstruction": {"parts": [{"text": SYSTEM_INSTRUCTION}]},
+        "systemInstruction": {"parts": [{"text": instruction}]},
         "contents": [{"role": "user", "parts": [{"text": cleaned_user}]}],
     }
     return _call_generate_content(key, payload)

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "intelliprompt"
-version = "0.4.4"
+version = "0.5.1"
 description = "Intelliprompt — desktop prompt enhancer powered by Google Gemini."
 readme = "README.md"
 requires-python = ">=3.11"

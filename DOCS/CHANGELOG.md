@@ -9,12 +9,76 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Enhancement modes** selector (Concise / Balanced / Detailed) in input card: appends a style directive
+  to the system instruction. Concise compresses verbose instructions into fragments; Detailed expands
+  implicit requirements with clarifying sub-points; Balanced (default) defers structure to model.
+  Mode selection persisted across sessions.
+- **Session history** navigation (← →) next to output stats: in-memory list of prior enhancements
+  during the session. Clicking arrows restores both input and output for that pair. Useful for rapid
+  iteration; not persisted across restarts.
+- **Auto-copy toggle** checkbox: when enabled, successful enhancements automatically copy the output
+  to clipboard; status message confirms action. Persisted to config.
+- **Token estimates** in both input and output stats lines (rough `≈N tokens` calculation using chars ÷ 4)
+  for context window awareness without API overhead.
+- Sharper **system instruction** with explicit Role / Context / Task / Format / Constraints / Success
+  criteria scaffold so model can structure the enhanced prompt.
+- Cleaner UI copy: shorter button labels ("Copy" instead of "Copy output"), more conversational checkbox
+  text ("answer follow-up questions before enhancing"), better status messages.
+
 ### Changed
 
 - Main UI content is now wrapped in a vertical **scrollable container** to keep all controls
   reachable when guided follow-up sections make the window taller.
 - Status strip is now pinned below the scroll container so status feedback remains visible while
   scrolling through long content.
+- Input and output textbox footers now display word / character / token stats for better context planning.
+- Enhanced prompt display is more prominent with its own stats line and history navigation controls.
+
+## [0.5.1] — 2026-05-08
+
+### Added
+
+- **Seven new UI palettes:** **High contrast**, **Reading ease** (warmer paper / calmer body text),
+  **Focus calm** (low-glare neutrals), **Blocks (game vibe)** (sky/grass/dirt-inspired), **Holiday**,
+  **Halloween**, and **Retro terminal** (green phosphor feel).
+- **`config.json` / API aliases** for palette slugs (e.g. `christmas`, `minecraft`, `a11y`,
+  `reading`, `terminal`) normalizing to the stored preset keys.
+
+### Changed
+
+- Palette menu default order groups accessibility presets after **Standard**; festive / playful presets
+  follow the original set. Palette dropdown slightly widened for longer labels.
+
+## [0.5.0] — 2026-05-08
+
+### Added
+
+- **Palette** dropdown (persisted as `ui_palette` in `config.json`): **Standard**, **Midnight**,
+  **Warm paper**, **Ocean**, **Forest**, **Mono**, **Rose**, and **Violet** — each remaps shell, cards,
+  borders, and text using light/dark tuple colors.
+- **Live palette repaint** when changing the preset so the open window refreshes surfaces and registered
+  text widgets without restarting (Accent JSON packs unchanged: restart note still applies for full chrome).
+
+## [0.4.5] — 2026-05-08
+
+### Added
+
+- `theme_engine` module: semantic **(light, dark)** color pairs for window, cards, text, and status
+  hues so **dark / system** appearance stays legible (CustomTkinter swaps tuple colors automatically).
+- **Accent** picker (`blue`, `green`, `dark-blue`) persisted as `color_theme` in `config.json`.
+- **Copy config path** beside the saved-key path line (support / debugging).
+
+### Changed
+
+- Startup loads accent from saved config (`set_default_color_theme`) with a concise log context line.
+- Appearance / accent changes log resolved mode + accent for troubleshooting.
+
+### Fixed
+
+- Loading modal teardown is more defensive (`grab_release` / destroy ordering, stray handle cleanup).
+- Textbox paths (`_set_output`, `_get_output_text`, input stats refresh) tolerate widget teardown during shutdown.
 
 ## [0.4.4] — 2026-05-08
 

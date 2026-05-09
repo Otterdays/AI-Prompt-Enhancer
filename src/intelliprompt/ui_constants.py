@@ -5,18 +5,8 @@ Layout targets a slightly tighter default density so primary actions stay reacha
 
 WINDOW_TITLE = "Intelliprompt"
 
-# Theme and shell
+# Theme and shell (appearance default; semantic colors live in theme_engine.py as CTk pairs)
 APPEARANCE_MODE = "light"
-COLOR_THEME = "blue"
-WINDOW_BG = "#f5f7fb"
-TEXT_MAIN = "#1a1d24"
-TEXT_MUTED = "#505a6b"
-STATUS_ERROR = "#b42318"
-STATUS_OK = "#117a43"
-
-# Card and controls
-CARD_BG = "#ffffff"
-CARD_BORDER = "#d9e2f2"
 CARD_CORNER = 12
 ENTRY_CORNER = 10
 BUTTON_CORNER = 10
@@ -44,8 +34,9 @@ FONT_SIZE_SUBTITLE = 11
 STATUS_READY = "Ready."
 STATUS_WORKING = "Working..."
 STATUS_ERROR_PREFIX = "Error:"
-STATUS_COPIED = "Copied enhanced prompt to clipboard."
-STATUS_NOTHING_TO_COPY = "Nothing to copy in the output yet."
+STATUS_COPIED = "Enhanced prompt copied to clipboard."
+STATUS_NOTHING_TO_COPY = "Nothing to copy — run Enhance first."
+OUTPUT_STATS_EMPTY = "—"
 STATUS_GUIDED_SHOWN = "Guided follow-up questions ready. Answer or skip."
 STATUS_GUIDED_SKIP = "Skipped guided questions for this enhancement."
 STATUS_SUGGESTIONS_LOADING = "Generating AI follow-up suggestions..."
@@ -60,12 +51,12 @@ STATUS_USED_OUTPUT_AS_INPUT = "Loaded output into Your prompt."
 STATUS_NOTHING_TO_USE_FROM_OUTPUT = "Nothing in output to load yet."
 
 # Labels and buttons
-APP_SUBTITLE = "Enhance prompts for cleaner AI consumption."
+APP_SUBTITLE = "Transform rough prompts into production-ready AI instructions."
 LABEL_MODEL_IN_USE = "Model in use"
 LABEL_API_KEY = "Google Gemini API key"
 LABEL_KEY_SAVE_PATH = "API key save location (Save key writes this file)"
 LABEL_INPUT = "Your prompt"
-LABEL_OUTPUT = "Enhanced prompt (copy for your AI assistant)"
+LABEL_OUTPUT = "Enhanced prompt"
 LABEL_ENHANCE = "Enhance prompt"
 LABEL_SAVE_HINT = (
     "'Save key' stores the key only on this PC in plain JSON. "
@@ -74,13 +65,13 @@ LABEL_SAVE_HINT = (
 CHECK_SAVE_KEY = "Save API key on this PC (plain file on disk)"
 BTN_SAVE_KEY = "Save key"
 CHECK_SHOW_KEY = "Show key"
-BTN_COPY_OUTPUT = "Copy output"
+BTN_COPY_OUTPUT = "Copy"
 BTN_CLEAR_INPUT = "Clear"
 BTN_PASTE_INPUT = "Paste"
-BTN_COPY_INPUT = "Copy input"
-BTN_USE_OUTPUT_AS_INPUT = "Use output → input"
-BTN_CLEAR_OUTPUT = "Clear output"
-CHECK_GUIDED_MODE = "Guided mode (ask follow-up questions before enhance)"
+BTN_COPY_INPUT = "Copy"
+BTN_USE_OUTPUT_AS_INPUT = "Re-enhance →"
+BTN_CLEAR_OUTPUT = "Clear"
+CHECK_GUIDED_MODE = "Guided mode — answer follow-up questions before enhancing"
 LABEL_GUIDED_TITLE = "Follow-up questions (optional)"
 BTN_GUIDED_APPLY = "Apply answers + Enhance"
 BTN_GUIDED_SKIP = "Skip and enhance now"
@@ -88,5 +79,28 @@ BTN_SUGGESTIONS = "Get AI suggestions"
 LABEL_API_USAGE = "API usage"
 
 LABEL_THEME_MODE = "Theme mode"
-STATUS_THEME_SAVED = "Theme preference saved."
+LABEL_UI_PALETTE = "Palette"
+LABEL_ACCENT = "Accent"
+STATUS_THEME_SAVED = "Appearance saved."
+STATUS_PALETTE_APPLIED = "Color palette refreshed."
+STATUS_ACCENT_SAVED = (
+    "Accent palette saved — restart once if button colors look unchanged "
+    "(CustomTkinter loads full chrome best on startup)."
+)
 THEME_MODES = ("light", "dark", "system")
+BTN_COPY_CFG_PATH = "Copy config path"
+STATUS_CFG_PATH_COPIED = "Config file path copied to clipboard."
+
+# Enhancement modes
+LABEL_ENHANCE_MODE = "Enhancement style"
+ENHANCE_MODES = ("Concise", "Balanced", "Detailed")
+
+# Auto-copy
+CHECK_AUTO_COPY = "Auto-copy output to clipboard"
+
+# History navigation
+BTN_HISTORY_PREV = "←"
+BTN_HISTORY_NEXT = "→"
+HISTORY_LABEL_EMPTY = "No history"
+STATUS_HISTORY_NAV = "Viewing history {pos}/{total}."
+STATUS_HISTORY_BOUNDARY = "Already at {end} of history."
