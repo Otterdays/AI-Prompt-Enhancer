@@ -33,11 +33,12 @@ uv run python -m intelliprompt
 
 ## Version
 
-Current release: **0.3.0** (see `DOCS/CHANGELOG.md`). Default model: **gemini-3.1-flash-lite** (shown in the app window).
+Current release: **0.5.1** (see `DOCS/CHANGELOG.md`). Default model: **gemini-3.1-flash-lite** (shown in the app window).
 
 ## UI notes
 
-- The app now uses a themed **CustomTkinter** card layout for better readability and focus.
-- The header always shows the current model; credentials panel shows exact key file save path.
-- Theme engine includes **light / dark / system** with live preview and persisted preference.
-- Guided mode can ask follow-up questions before enhancement; you can apply answers or skip.
+- The app uses a themed **CustomTkinter** card layout with a scrollable container and pinned status bar.
+- The header shows the active model, API usage counters, **light / dark / system** mode, **15 color palettes** (including High contrast, Reading ease, Focus calm, and seasonal themes), and **accent** selector.
+- Credentials panel supports **Show key**, optional plain-JSON local save, and **Copy config path**.
+- Input/output toolbars include live word/char/≈token estimates, Clear/Paste/Copy, **Re-enhance →**, **Ctrl+Enter** shortcut, **Enhancement style** (Concise / Balanced / Detailed), **Auto-copy**, and session **history navigation (← →)**.
+- **Guided mode** can ask follow-up questions before enhancement with optional AI-generated suggestion chips, apply answers, or skip.

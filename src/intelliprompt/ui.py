@@ -697,8 +697,9 @@ class IntellipromptTk(ctk.CTk):
         try:
             self._session_calls += 1
             self._usage_store.record_call(success)
-            self._refresh_usage_label()
-        except OSError as exc:
+            if self.winfo_exists():
+                self._refresh_usage_label()
+        except (OSError, tk.TclError) as exc:
             logger.warning("Could not persist API usage stats: %s", exc)
 
     def _refresh_usage_label(self) -> None:
@@ -1020,13 +1021,13 @@ class IntellipromptTk(ctk.CTk):
                     base_prompt=self._guided_base_prompt,
                     question_keys=[q.key for q in self._guided_questions],
                 )
-                self._record_api_result(True)
+                self.after(0, lambda: self._record_api_result(True))
                 self.after(0, lambda s=suggestions, t=panel_token: self._finish_suggestions_ok(t, s))
             except GeminiError as exc:
-                self._record_api_result(False)
+                self.after(0, lambda: self._record_api_result(False))
                 self.after(0, lambda m=str(exc), t=panel_token: self._finish_suggestions_err(t, m))
             except Exception:
-                self._record_api_result(False)
+                self.after(0, lambda: self._record_api_result(False))
                 logger.exception("Unexpected suggestion generation error")
                 self.after(0, lambda t=panel_token: self._finish_suggestions_err(t, U.STATUS_SUGGESTIONS_FAILED))
 
@@ -1255,13 +1256,13 @@ class IntellipromptTk(ctk.CTk):
         def worker() -> None:
             try:
                 result = enhance_prompt(api_key, user_text, mode=mode)
-                self._record_api_result(True)
+                self.after(0, lambda: self._record_api_result(True))
                 self.after(0, lambda r=result, i=captured_input: self._finish_ok(r, i))
             except GeminiError as exc:
-                self._record_api_result(False)
+                self.after(0, lambda: self._record_api_result(False))
                 self.after(0, lambda m=str(exc): self._finish_err(m))
             except Exception:
-                self._record_api_result(False)
+                self.after(0, lambda: self._record_api_result(False))
                 logger.exception("Unexpected error during enhancement")
                 self.after(0, lambda: self._finish_err("Something went wrong. See the log file for details."))
 

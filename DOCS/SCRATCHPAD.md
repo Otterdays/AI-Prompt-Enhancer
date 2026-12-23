@@ -14,6 +14,7 @@
 
 ## Last actions (recent first)
 
+0. 2026-12-23 — Audited repo for private/sensitive files (none found in tracked files); fixed main-thread safety for `_record_api_result` in `src/intelliprompt/ui.py`; updated `README.md` to v0.5.1; verified functional + UI smoke tests; updated GitHub visibility/description and pushed to `main`.
 1. 2026-05-08 — **0.5.1**: Palette pack +7 — **High contrast**, **Reading ease**, **Focus calm**; playful **Holiday** /
    **Halloween** / **Blocks (game vibe)** / **Retro terminal**; slug aliases (`christmas`→Holiday, etc.); wider Palette menu.
 2. 2026-05-08 — **0.5.0**: Expanded **Palettes** (8 presets) + persisted `ui_palette`, header **Palette** menu, registry-based
